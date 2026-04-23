@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICS｜Inspire · Create · Shine · 張家寧 Chang Chia-Ning</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#A51820">
+<meta name="description" content="ICS 短影音代理營運 · Inspire · Create · Shine · 13 年鏡頭前經驗、百萬訂閱創作者張家寧的品牌系統">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ICS">
+<link rel="apple-touch-icon" href="icon-ics-master-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-ics-master-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-ics-master-192.png">
+
+<meta property="og:title" content="ICS · Inspire · Create · Shine">
+<meta property="og:description" content="張家寧 Chang Chia-Ning · 短影音代理營運 · 13 年鏡頭前經驗">
+<meta property="og:image" content="icon-ics-master-512.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #A51820;
+  --primary-deep: #7A1018;
+  --primary-bright: #C02030;
+  --bg: #FDFBF8;
+  --bg-card: #F4F1EC;
+  --bg-accent: #FAE8EA;
+  --bg-hero: #FDF3F4;
+  --text: #2A1A1C;
+  --text-2: #7A5A5E;
+  --text-3: #B09498;
+  --line: #E8E3DA;
+  --gold: #D4A574;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", -apple-system, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.serif { font-family: "Noto Serif TC", serif; }
+
+/* Hero */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background: linear-gradient(135deg, var(--bg-hero) 0%, var(--bg) 60%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(165, 24, 32, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -30%; left: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  text-align: center;
+  max-width: 900px;
+  position: relative;
+  z-index: 1;
+}
+.hero .logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  border-radius: 26px;
+  box-shadow: 0 16px 48px rgba(165, 24, 32, 0.25);
+  background: linear-gradient(135deg, #B51E28, #7A1018);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 42px;
+  letter-spacing: 2px;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 6px 20px;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero h1 .dot {
+  color: var(--primary);
+  display: inline-block;
+  margin: 0 8px;
+}
+.hero .subtitle {
+  font-family: "Noto Serif TC", serif;
+  font-style: italic;
+  color: var(--primary);
+  font-size: clamp(20px, 2.5vw, 28px);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.hero .desc {
+  color: var(--text-2);
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.hero-stats .stat { text-align: center; }
+.hero-stats .stat-num {
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+}
+.hero-stats .stat-label {
+  font-size: 10px;
+  color: var(--text-2);
+  letter-spacing: 2.5px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* Section */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 80px 28px; }
+.section-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--primary);
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.section-sub {
+  color: var(--text-2);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+  font-size: 15px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+}
+.card:hover {
+  border-color: var(--primary);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(165, 24, 32, 0.12);
+}
+.card-header {
+  background: linear-gradient(135deg, #B51E28, #7A1018);
+  padding: 32px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-header::before {
+  content: "";
+  position: absolute;
+  top: -50%; right: -30%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+}
+.card-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: 42px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+.card-title {
+  font-family: "Noto Serif TC", serif;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+.card-subtitle {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+.card-body {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-desc {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.card-features li {
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 3px 0 3px 18px;
+  position: relative;
+}
+.card-features li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-cta .url {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.card-cta .go {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.card-badge {
+  display: inline-block;
+  background: var(--bg-accent);
+  color: var(--primary-deep);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* About section */
+.about {
+  background: var(--bg-card);
+  padding: 80px 28px;
+  margin-top: 40px;
+}
+.about-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+.about-item {
+  background: var(--bg);
+  padding: 28px;
+  border-radius: 4px;
+  border-left: 4px solid var(--primary);
+}
+.about-item h3 {
+  font-family: "Noto Serif TC", serif;
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+.about-item p { color: var(--text); font-size: 14px; line-height: 1.8; }
+.about-item .meta {
+  color: var(--text-3);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* Brand trinity */
+.trinity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+@media (max-width: 768px) { .trinity { grid-template-columns: 1fr; } }
+.trinity-item {
+  text-align: center;
+  padding: 32px 20px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.trinity-item .letter {
+  font-family: "Noto Serif TC", serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.trinity-item .word {
+  font-family: "Noto Serif TC", serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.trinity-item .desc { color: var(--text-2); font-size: 13px; }
+
+/* Footer */
+.footer {
+  background: var(--text);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 64px 28px 32px;
+  text-align: center;
+}
+.footer .brand {
+  font-family: "Noto Serif TC", serif;
+  color: var(--primary-bright);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+.footer .footer-tagline {
+  font-family: "Noto Serif TC", serif;
+  font-style: italic;
+  font-size: 14px;
+  opacity: 0.6;
+  margin-bottom: 32px;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary-bright); }
+.footer-copyright {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="logo">ICS</div>
+    <div class="hero-badge">SHORT-VIDEO AGENCY</div>
+    <h1 class="serif">
+      Inspire<span class="dot">·</span>Create<span class="dot">·</span>Shine
+    </h1>
+    <div class="subtitle">Finding beauty. Making it move.</div>
+    <div class="desc">
+      我們用一雙發現美的眼睛，<br>幫你的品牌找到那個<strong style="color:var(--primary)">讓人停下來的瞬間</strong>。
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">9億</div><div class="stat-label">YT 觀看</div></div>
+      <div class="stat"><div class="stat-num">200萬</div><div class="stat-label">訂閱</div></div>
+      <div class="stat"><div class="stat-num">13年</div><div class="stat-label">鏡頭前</div></div>
+      <div class="stat"><div class="stat-num">百家</div><div class="stat-label">品牌合作</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ICS Trinity -->
+<div class="wrap">
+  <div class="section-label">ICS 三字訣</div>
+  <div class="section-title">服務流程設計</div>
+  <div class="section-sub">Inspire 先找到對的靈感方向，Create 做出有質感的內容，Shine 讓品牌真的被看見</div>
+
+  <div class="trinity">
+    <div class="trinity-item">
+      <div class="letter serif">I</div>
+      <div class="word">Inspire</div>
+      <div class="desc">IP 定位 · 靈感方向</div>
+    </div>
+    <div class="trinity-item">
+      <div class="letter serif">C</div>
+      <div class="word">Create</div>
+      <div class="desc">內容製作 · 有質感執行</div>
+    </div>
+    <div class="trinity-item">
+      <div class="letter serif">S</div>
+      <div class="word">Shine</div>
+      <div class="desc">曝光成效 · 讓品牌發光</div>
+    </div>
+  </div>
+</div>
+
+<!-- Work Tools -->
+<div class="wrap" style="padding-top:20px;">
+  <div class="section-label">ICS 工作工具</div>
+  <div class="section-title">數位資產系統</div>
+  <div class="section-sub">完整的短影音代理營運 SOP · 策略、選題、腳本、交付全流程工具</div>
+
+  <div class="cards">
+    <a href="https://luckylisaaa.github.io/handbook/" class="card" target="_blank">
+      <div class="card-header">
+        <div class="card-icon">H</div>
+        <div class="card-title">Handbook</div>
+        <div class="card-subtitle">HANDBOOK</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">完整學習手冊，26 個主題涵蓋代理營運全流程。客戶接洽、IP 定位、報價合約、拍攝執行、法律風險。</div>
+        <ul class="card-features">
+          <li>26 主題學習路徑</li>
+          <li>4 週系統化課程</li>
+          <li>客戶類型診斷器</li>
+          <li>35 條法律地雷清單</li>
+        </ul>
+        <div class="card-cta">
+          <span class="url">handbook/</span>
+          <span class="go">進入 →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://luckylisaaa.github.io/matrix/" class="card" target="_blank">
+      <div class="card-header">
+        <div class="card-icon">M</div>
+        <div class="card-title">Matrix</div>
+        <div class="card-subtitle">SELECTION MATRIX</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">8×14 選題作戰矩陣，112 格完整作戰卡。融合七派頂尖方法論，每格含心理機制、鉤子、KPI、一鍵 CAIO 提示詞。</div>
+        <ul class="card-features">
+          <li>8 大內容容器</li>
+          <li>14 大流量觸發器</li>
+          <li>112 格完整作戰卡</li>
+          <li>七派融合方法論</li>
+        </ul>
+        <div class="card-cta">
+          <span class="url">matrix/</span>
+          <span class="go">進入 →</span>
+        </div>
+        <div class="card-badge">PWA · 可安裝</div>
+      </div>
+    </a>
+
+    <a href="https://luckylisaaa.github.io/script-generator/" class="card" target="_blank">
+      <div class="card-header">
+        <div class="card-icon">S</div>
+        <div class="card-title">Scripts</div>
+        <div class="card-subtitle">SCRIPT GENERATOR</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">V3 短影音腳本產生器，13 步驟從目標 KPI 到完整腳本。含鉤子設計、中段結構、CTA 對應合作目標。</div>
+        <ul class="card-features">
+          <li>13 步驟引導</li>
+          <li>5 種鉤子類型</li>
+          <li>10 大合作目標對應</li>
+          <li>直出可用腳本</li>
+        </ul>
+        <div class="card-cta">
+          <span class="url">script-generator/</span>
+          <span class="go">進入 →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://luckylisaaa.github.io/brand-guidelines/" class="card" target="_blank">
+      <div class="card-header">
+        <div class="card-icon">B</div>
+        <div class="card-title">Brand</div>
+        <div class="card-subtitle">BRAND GUIDELINES</div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">ICS 品牌視覺規範書。色票、字體、Icon 系列、使用場景、應用範例。給外包設計師 / 合作夥伴的品牌操作指南。</div>
+        <ul class="card-features">
+          <li>12 個色票（點擊複製）</li>
+          <li>字體規範 + 載入 code</li>
+          <li>Icon 系列規則</li>
+          <li>使用場景 + 好壞示範</li>
+        </ul>
+        <div class="card-cta">
+          <span class="url">brand-guidelines/</span>
+          <span class="go">進入 →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- About -->
+<div class="about">
+  <div class="about-inner">
+    <div class="section-label">ABOUT</div>
+    <div class="section-title serif">我是誰</div>
+
+    <div class="about-grid">
+      <div class="about-item">
+        <h3>Chang Chia-Ning 張家寧</h3>
+        <p>
+          從鏡頭前到鏡頭後。13 年自媒體實戰，9 億 YouTube 觀看、200 萬最高訂閱，逾百家精品美妝品牌合作。
+          現在我把這些累積，變成幫你品牌說故事的系統。
+        </p>
+        <div class="meta">CREATOR · AGENCY FOUNDER</div>
+      </div>
+
+      <div class="about-item">
+        <h3>ICS 在做什麼</h3>
+        <p>
+          短影音代理營運公司。從 IP 定位、內容策略、腳本撰寫到拍攝剪輯，全流程支援專業服務業、中小品牌建立有質感的短影音帳號。
+          用 13 年鏡頭前直覺 + 現代 AI 工具，讓每一支影片都是你的業務員。
+        </p>
+        <div class="meta">SHORT-VIDEO · STRATEGY · PRODUCTION</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="brand">INSPIRE · CREATE · SHINE</div>
+  <div class="footer-tagline">Finding beauty. Making it move.</div>
+  <div class="footer-links">
+    <a href="https://luckylisaaa.github.io/handbook/" target="_blank">Handbook</a>
+    <a href="https://luckylisaaa.github.io/matrix/" target="_blank">Matrix</a>
+    <a href="https://luckylisaaa.github.io/script-generator/" target="_blank">Scripts</a>
+    <a href="https://luckylisaaa.github.io/brand-guidelines/" target="_blank">Brand</a>
+  </div>
+  <div class="footer-copyright">
+    © 2026 ICS · Chang Chia-Ning · All Rights Reserved
+  </div>
+</div>
+
+
+<!-- ═══ ICS Navigation Widget ═══ -->
+<style>
+.ics-nav-widget{position:fixed;bottom:20px;right:20px;z-index:9998;font-family:"Noto Sans TC",-apple-system,sans-serif}
+.ics-nav-trigger{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#B51E28,#7A1018);color:#fff;border:none;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(165,24,32,.35);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.ics-nav-trigger:hover{transform:scale(1.08)}
+.ics-nav-trigger.active{transform:rotate(45deg);background:#2A1A1C}
+.ics-nav-menu{position:absolute;bottom:72px;right:0;background:#FDFBF8;border:1px solid #E8E3DA;border-radius:8px;padding:16px;min-width:260px;box-shadow:0 16px 48px rgba(42,26,28,.15);opacity:0;transform:translateY(10px);pointer-events:none;transition:all .3s}
+.ics-nav-menu.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.ics-nav-header{font-family:"Noto Serif TC",serif;color:#A51820;font-weight:900;font-size:14px;letter-spacing:2px;margin-bottom:4px;text-align:center}
+.ics-nav-tagline{color:#7A5A5E;font-size:11px;text-align:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #E8E3DA;font-style:italic}
+.ics-nav-list{display:flex;flex-direction:column;gap:4px}
+.ics-nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:4px;text-decoration:none;color:#2A1A1C;transition:background .2s;border:1px solid transparent}
+.ics-nav-item:hover{background:#FDF3F4;border-color:#FAE8EA}
+.ics-nav-item.current{background:#FAE8EA;border-color:#A51820;pointer-events:none}
+.ics-nav-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#B51E28,#7A1018);color:#fff;font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ics-nav-text{flex:1}
+.ics-nav-name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;color:#2A1A1C}
+.ics-nav-desc{font-size:11px;color:#7A5A5E;margin-top:2px}
+.ics-nav-current-badge{background:#A51820;color:#fff;padding:2px 6px;border-radius:2px;font-size:9px;letter-spacing:1px;margin-left:4px}
+.ics-nav-footer{text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid #E8E3DA;font-size:10px;color:#B09498;letter-spacing:1px}
+</style>
+<div class="ics-nav-widget" id="icsNavWidget">
+<div class="ics-nav-menu" id="icsNavMenu">
+<div class="ics-nav-header">ICS 工具系統</div>
+<div class="ics-nav-tagline">Inspire · Create · Shine</div>
+<div class="ics-nav-list">
+<a href="https://luckylisaaa.github.io/" class="ics-nav-item" data-site="root"><div class="ics-nav-icon">ICS</div><div class="ics-nav-text"><div class="ics-nav-name">首頁</div><div class="ics-nav-desc">Home · 總入口</div></div></a>
+<a href="https://luckylisaaa.github.io/handbook/" class="ics-nav-item" data-site="handbook"><div class="ics-nav-icon">H</div><div class="ics-nav-text"><div class="ics-nav-name">Handbook</div><div class="ics-nav-desc">完整學習手冊</div></div></a>
+<a href="https://luckylisaaa.github.io/matrix/" class="ics-nav-item" data-site="matrix"><div class="ics-nav-icon">M</div><div class="ics-nav-text"><div class="ics-nav-name">Matrix</div><div class="ics-nav-desc">選題作戰矩陣</div></div></a>
+<a href="https://luckylisaaa.github.io/script-generator/" class="ics-nav-item" data-site="scripts"><div class="ics-nav-icon">S</div><div class="ics-nav-text"><div class="ics-nav-name">Scripts</div><div class="ics-nav-desc">腳本產生器 V3</div></div></a>
+<a href="https://luckylisaaa.github.io/brand-guidelines/" class="ics-nav-item" data-site="brand"><div class="ics-nav-icon">B</div><div class="ics-nav-text"><div class="ics-nav-name">Brand</div><div class="ics-nav-desc">品牌視覺規範</div></div></a>
+</div>
+<div class="ics-nav-footer">Finding beauty. Making it move.</div>
+</div>
+<button class="ics-nav-trigger" id="icsNavTrigger">+</button>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('icsNavTrigger'),m=document.getElementById('icsNavMenu');
+  var p=window.location.pathname;
+  document.querySelectorAll('.ics-nav-item').forEach(function(i){
+    var s=i.getAttribute('data-site');
+    var mark=(s==='root'&&(p==='/'||p==='/index.html'))||(s==='handbook'&&p.indexOf('/handbook')!==-1)||(s==='matrix'&&p.indexOf('/matrix')!==-1)||(s==='scripts'&&p.indexOf('/script-generator')!==-1)||(s==='brand'&&p.indexOf('/brand-guidelines')!==-1);
+    if(mark){i.classList.add('current');var b=document.createElement('span');b.className='ics-nav-current-badge';b.textContent='目前';i.querySelector('.ics-nav-text').appendChild(b)}
+  });
+  t.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('open');t.classList.toggle('active')});
+  document.addEventListener('click',function(e){if(!document.getElementById('icsNavWidget').contains(e.target)){m.classList.remove('open');t.classList.remove('active')}});
+})();
+</script>
+<!-- ═══ End ICS Nav Widget ═══ -->
+
+</body>
+</html>

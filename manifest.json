@@ -1,0 +1,17 @@
+{
+  "name": "ICS · Inspire · Create · Shine",
+  "short_name": "ICS",
+  "description": "ICS 短影音代理營運 · 張家寧 Chang Chia-Ning",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDFBF8",
+  "theme_color": "#A51820",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-ics-master-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-ics-master-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-ics-master.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

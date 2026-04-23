@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B51E28"/>
+      <stop offset="100%" stop-color="#7A1018"/>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4A574" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8C999" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#D4A574" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bgGrad)"/>
+  <!-- Subtle texture -->
+  <rect width="512" height="512" rx="112" ry="112" fill="#FDFBF8" opacity="0.02"/>
+  <!-- Main monogram I · C · S -->
+  <text x="256" y="260"
+        font-family="'Noto Serif TC', 'Times New Roman', serif"
+        font-size="142"
+        font-weight="900"
+        fill="#FDFBF8"
+        text-anchor="middle"
+        letter-spacing="8">ICS</text>
+  <!-- Gold divider line -->
+  <line x1="128" y1="300" x2="384" y2="300" stroke="url(#goldLine)" stroke-width="2"/>
+  <!-- Subtitle -->
+  <text x="256" y="360"
+        font-family="'Noto Serif TC', serif"
+        font-size="32"
+        font-weight="500"
+        font-style="italic"
+        fill="#FDFBF8"
+        text-anchor="middle"
+        letter-spacing="6"
+        opacity="0.85">Inspire · Create · Shine</text>
+  <!-- Corner accent -->
+  <circle cx="440" cy="72" r="8" fill="#FDFBF8" opacity="0.4"/>
+</svg>
